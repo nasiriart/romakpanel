@@ -1,0 +1,34 @@
+name = "romak"
+main = "dist/worker.js"
+# dist/worker.js is already bundled (scripts/build.mjs) — upload it byte-for-byte.
+no_bundle = true
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# ── D1 binding ────────────────────────────────────────────────────────────────
+# 1) Run:  npx wrangler d1 create romak-db
+# 2) Copy the "database_id" printed by the command into the line below.
+# 3) Run:  npm run deploy
+#
+# If you paste dist/worker.js directly in the Cloudflare dashboard instead,
+# add the D1 binding manually: Worker → Settings → Bindings → Add → D1 → name: DB
+[[d1_databases]]
+binding = "DB"
+database_name = "romak-db"
+database_id = "ff2fc486-6302-4ecd-808a-e5d5b17dd7da"
+
+# Optional: set the first admin password as a secret instead of the setup page.
+# npx wrangler secret put ADMIN_PASSWORD
+# [vars]
+# ADMIN_PASSWORD = "change-me"
+
+# ── Cron Trigger ──────────────────────────────────────────────────────────────
+# Refreshes the automatic clean-IP list every 3 hours (only when the
+# "auto_clean_ips" toggle is on). Wrangler deploys this automatically; if you
+# upload dist/worker.js from the dashboard, add the same cron under
+# Worker → Settings → Triggers → Cron Triggers.
+[triggers]
+crons = ["0 */3 * * *"]
+
+[observability]
+enabled = false

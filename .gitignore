@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.shots/
+_sb/
+*.log
+_*.mjs
+romak-good-*.tar.gz

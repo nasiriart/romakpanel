@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Romak</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='14' fill='url(%23g)'/%3E%3Cpath d='M15 35.5V12.5h11.6c5 0 8.4 3.1 8.4 7.8 0 3.4-1.9 6-4.9 7.1l5.6 8.1h-6.6l-5.5-7.4h-3v7.4zm5.6-12.4h5.4c2.3 0 3.8-1.3 3.8-3.1s-1.5-3.1-3.8-3.1h-5.4z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#070b14;--card:#0e1526;--card2:#0a1120;--line:#1c2942;--line2:#2a3f66;--text:#e8eefc;--muted:#8b9bb8;--a1:#22d3ee;--a2:#7c5cff;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1000px 600px at 92% -10%,rgba(124,92,255,.2),transparent 60%),radial-gradient(900px 520px at -10% 0%,rgba(34,211,238,.12),transparent 55%),var(--bg);background-attachment:fixed;color:var(--text);font-family:Vazirmatn,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;font-size:14px;line-height:1.8;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.5}
+a{color:var(--a1)}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;unicode-bidi:embed}
+.muted{color:var(--muted)}
+[hidden]{display:none!important}
+/* cards & buttons */
+.card{background:linear-gradient(180deg,rgba(18,27,48,.92),rgba(12,19,35,.94));border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:.9rem;cursor:pointer;text-decoration:none;transition:.15s;white-space:nowrap;font-weight:600}
+.btn:hover{border-color:var(--line2);transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn.primary{background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent;color:#04101c;font-weight:800}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:rgba(10,17,32,.5)}
+.btn.danger{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.3);color:#fca5a5}
+.btn.sm{padding:6px 12px;font-size:.8rem;border-radius:10px}
+.btn.block{width:100%;padding:12px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.icon-btn{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:rgba(10,17,32,.5);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;transition:.15s;color:var(--muted)}
+.icon-btn:hover{border-color:var(--line2);color:var(--text)}
+.icon-btn.danger:hover{border-color:rgba(248,113,113,.45);color:#fca5a5}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.18);font-size:.74rem;color:#a5e8f5}
+.pill.sm{font-size:.7rem;padding:1px 8px}
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:.74rem;font-weight:700;white-space:nowrap}
+.badge.active{background:rgba(52,211,153,.14);color:#5eead4}
+.badge.disabled{background:rgba(139,155,184,.16);color:#a9b7d0}
+.badge.expired{background:rgba(251,191,36,.14);color:#fcd34d}
+.badge.quota{background:rgba(248,113,113,.14);color:#fca5a5}
+/* forms */
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.field small{display:block;color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8}
+.field.check{display:flex;align-items:center;gap:9px;padding-top:22px}
+.field.check input{width:17px;height:17px;accent-color:var(--a2)}
+.field.check span{margin:0;font-size:.86rem;color:var(--text)}
+.input,input[type=text],input[type=password],input[type=number],textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:10px 13px;color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s}
+.input:focus,input:focus,textarea:focus{border-color:rgba(34,211,238,.55);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+textarea{resize:vertical;line-height:1.7}
+.err{color:#fca5a5;font-size:.82rem;min-height:1.2em;margin:2px 0 8px}
+.hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
+/* auth */
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.auth-card{width:100%;max-width:410px;padding:30px 26px}
+.brand-col{text-align:center;margin-bottom:22px}
+.brand-col .logo{width:66px;height:66px;margin:0 auto 12px;filter:drop-shadow(0 10px 28px rgba(124,92,255,.45))}
+.brand-col h1{font-size:1.7rem;letter-spacing:1px;background:linear-gradient(120deg,#fff 20%,var(--a1) 60%,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-col p{margin:4px 0 0;font-size:.86rem}
+.auth-card .hint{text-align:center;margin:14px 0 0}
+.logo{display:block}
+/* topbar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(28,41,66,.8)}
+.topbar-in{max-width:1140px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand .logo{width:36px;height:36px}
+.brand b{font-size:1.1rem;display:block;line-height:1.2}
+.brand small{display:block;color:var(--muted);font-size:.7rem;line-height:1.2}
+.tabs{display:flex;gap:4px;background:rgba(10,17,32,.6);border:1px solid var(--line);padding:4px;border-radius:13px}
+.tab{border:0;background:transparent;color:var(--muted);padding:6px 16px;border-radius:9px;cursor:pointer;font-size:.86rem;font-weight:600;transition:.15s;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.on{background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(124,92,255,.22));color:#fff;box-shadow:inset 0 0 0 1px rgba(124,92,255,.35)}
+.top-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.container{max-width:1140px;margin:0 auto;padding:22px 16px 70px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{position:relative;overflow:hidden;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(18,27,48,.9),rgba(12,19,35,.94))}
+.stat::after{content:"";position:absolute;inset-inline-start:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.22),transparent 70%)}
+.stat span{display:block;color:var(--muted);font-size:.78rem}
+.stat b{display:block;font-size:1.45rem;letter-spacing:.2px;margin:2px 0;line-height:1.6}
+.stat small{color:var(--muted);font-size:.72rem;opacity:.85}
+/* toolbar */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;margin-bottom:14px}
+.tool-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;min-width:240px}
+.tool-left .input{max-width:280px;padding:8px 13px;font-size:.86rem}
+.filters{display:flex;gap:6px}
+.chip{border:1px solid var(--line);background:rgba(10,17,32,.5);color:var(--muted);border-radius:999px;padding:4px 14px;font-size:.78rem;cursor:pointer;transition:.15s;white-space:nowrap}
+.chip:hover{color:var(--text);border-color:var(--line2)}
+.chip.on{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.35);color:#a5e8f5}
+/* table */
+.table-card{padding:4px 0;overflow:hidden}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th{font-size:.74rem;color:var(--muted);font-weight:600;text-align:right;padding:12px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid rgba(28,41,66,.55);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(34,211,238,.03)}
+.u-name{font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.u-note{color:var(--muted);font-size:.76rem;margin-top:2px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u-geo{color:var(--muted);font-size:.74rem;margin-top:2px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flag-ico{font-size:1.05em;line-height:1;display:inline-block}
+.usage{min-width:150px}
+.usage .bar{height:6px;border-radius:99px;background:#16223a;overflow:hidden;margin-top:6px}
+.usage .bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.usage .bar.warn>i{background:linear-gradient(90deg,#fbbf24,#f97316)}
+.usage .bar.bad>i{background:linear-gradient(90deg,#f87171,#ef4444)}
+.usage-text{font-size:.82rem;white-space:nowrap}
+.usage-text small{color:var(--muted)}
+.exp-text{font-size:.82rem;white-space:nowrap;color:var(--muted)}
+.exp-text.bad{color:#fca5a5}
+.row-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.empty{text-align:center;padding:46px 20px}
+.empty .logo{width:54px;height:54px;margin:0 auto 12px;opacity:.85}
+.empty h3{margin-bottom:6px}
+.empty p{color:var(--muted);margin:0 0 16px;font-size:.86rem}
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(3,6,12,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:28px 12px;overflow-y:auto}
+.dialog{width:100%;max-width:540px;background:linear-gradient(180deg,#101a2f,#0b1222);border:1px solid var(--line2);border-radius:20px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:pop .16s ease-out}
+.dialog.lg{max-width:680px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.dialog-head h3{font-size:1.1rem}
+.dialog-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+/* config modal */
+.subrow{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.subrow .input{font-size:.78rem;padding:9px 12px;flex:1;min-width:0}
+.seg{display:flex;gap:4px;background:rgba(7,11,20,.6);border:1px solid var(--line);padding:4px;border-radius:12px;margin-bottom:14px;overflow-x:auto}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:9px;cursor:pointer;font-size:.82rem;font-weight:600;white-space:nowrap}
+.seg button.on{background:rgba(124,92,255,.22);color:#fff;box-shadow:inset 0 0 0 1px rgba(124,92,255,.35)}
+.ep{padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(8,13,25,.55);margin-bottom:10px}
+.ep-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.ep-name{font-weight:700;font-size:.88rem}
+.ep-uri{font-size:.74rem;color:#9fb3d6;background:rgba(7,11,20,.7);border:1px solid rgba(28,41,66,.7);border-radius:9px;padding:8px 10px;word-break:break-all;max-height:74px;overflow:auto;line-height:1.6}
+.ep-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.code{background:#070c16;border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-height:280px;overflow:auto;font-size:.74rem;line-height:1.7;direction:ltr;text-align:left;margin:0 0 4px;white-space:pre}
+.subrow2{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.subrow2 label{width:100%;font-size:.78rem;color:var(--muted)}
+.subrow2 .input{flex:1;min-width:180px;font-size:.76rem}
+.ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+/* settings */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.settings-grid .card h3{font-size:1rem;margin-bottom:4px}
+.card-foot{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:flex-start}
+.scan-res{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.scan-res span{font-size:.76rem;padding:4px 8px;border:1px solid var(--line);border-radius:9px;background:rgba(8,13,25,.55);color:#c9d6ff}
+.scan-res small{color:var(--muted);font-size:.68rem}
+/* guide */
+.guide{max-width:820px}
+.guide h2{font-size:1.25rem;margin-bottom:4px}
+.step{display:flex;gap:14px;margin-top:16px}
+.step-n{flex-shrink:0;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,rgba(34,211,238,.2),rgba(124,92,255,.3));border:1px solid rgba(124,92,255,.4);display:flex;align-items:center;justify-content:center;font-weight:800;color:#c9d6ff}
+.step h4{font-size:.95rem;margin-bottom:2px}
+.step p{margin:0;color:var(--muted);font-size:.86rem}
+.callout{margin-top:18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(251,191,36,.28);background:rgba(251,191,36,.06);font-size:.84rem}
+.callout b{color:#fcd34d}
+.callout ul{margin:6px 0 0;padding-inline-start:18px;color:var(--muted)}
+/* qr */
+.qr-dialog{max-width:420px;text-align:center}
+.qrbox{background:#fff;border-radius:16px;padding:12px;width:min(300px,82vw);margin:6px auto 12px}
+.qrbox svg{display:block;width:100%;height:auto}
+.qr-name{font-weight:700;font-size:.9rem;word-break:break-all}
+.qr-sub{color:var(--muted);font-size:.76rem;direction:ltr;word-break:break-all;margin:6px 0 0;font-family:ui-monospace,Consolas,monospace}
+/* toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:#101c33;border:1px solid var(--line2);color:var(--text);padding:9px 20px;border-radius:999px;font-size:.86rem;opacity:0;pointer-events:none;transition:.2s;z-index:99;box-shadow:0 14px 40px rgba(0,0,0,.5);max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#toast.bad{border-color:rgba(248,113,113,.45);color:#fecaca}
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .settings-grid{grid-template-columns:1fr}
+  .topbar-in{gap:10px}
+  .tabs{order:3;width:100%;justify-content:space-between}
+  .tab{flex:1;text-align:center;padding:6px 8px}
+}
+@media (max-width:560px){
+  .grid2{grid-template-columns:1fr}
+  .field.check{padding-top:0;margin-top:-4px}
+  .stat b{font-size:1.2rem}
+  .hide-sm{display:none}
+  .tool-left .input{max-width:none;flex:1}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="qr-root"></div>
+<div id="toast" role="status"></div>
+<script>/*__ROMAK_QR_SCRIPT__*/</script>
+<script>
+(function () {
+  "use strict";
+  var GB = 1073741824;
+  var LOGO = '<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#rg)"/><path d="M15 35.5V12.5h11.6c5 0 8.4 3.1 8.4 7.8 0 3.4-1.9 6-4.9 7.1l5.6 8.1h-6.6l-5.5-7.4h-3v7.4zm5.6-12.4h5.4c2.3 0 3.8-1.3 3.8-3.1s-1.5-3.1-3.8-3.1h-5.4z" fill="#fff"/></svg>';
+  var ST = { active: ["فعال", "active"], disabled: ["غیرفعال", "disabled"], expired: ["منقضی", "expired"], quota: ["اتمام حجم", "quota"] };
+  var state = { view: "boot", tab: "users", overview: null, users: [], settings: { ws_path: "/ws", clean_ips: "", auto_clean_ips: 1, clean_ips_scanned_at: 0, flag_mode: "auto", gaming_mode: 0 }, search: "", filter: "all", editing: null, cfg: null, scanBusy: false, scanResults: null, pingBusy: false };
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmtBytes(n) {
+    n = Number(n) || 0;
+    if (n < 1024) return n + " B";
+    var u = ["KB", "MB", "GB", "TB"], i = -1;
+    do { n /= 1024; i++; } while (n >= 1024 && i < u.length - 1);
+    return (n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2)) + " " + u[i];
+  }
+  function fmtNum(n) { try { return Number(n || 0).toLocaleString("fa-IR"); } catch (e) { return String(n || 0); } }
+  function fmtDate(ts) { try { return new Date(ts).toLocaleDateString("fa-IR", { year: "numeric", month: "short", day: "numeric" }); } catch (e) { return "-"; } }
+  function fmtAgo(ts) {
+    var diff = Math.max(0, Date.now() - Number(ts || 0));
+    var m = Math.floor(diff / 60000);
+    if (m < 1) return "همین حالا";
+    if (m < 60) return fmtNum(m) + " دقیقه پیش";
+    var h = Math.floor(m / 60);
+    if (h < 24) return fmtNum(h) + " ساعت پیش";
+    return fmtNum(Math.floor(h / 24)) + " روز پیش";
+  }
+
+  // ── Country flags / names (for edge location labels) ──────────────────────
+  var ISO_CODES = ("AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW").split(" ");
+  var REGION_FA_OVERRIDE = { TW: "تایوان، چین", HK: "هنگ‌کنگ، چین", MO: "ماکائو، چین" };
+  var regionNames = null;
+  function flagOf(cc) {
+    cc = String(cc || "").trim().toUpperCase();
+    if (!/^[A-Z]{2}$/.test(cc)) return "";
+    return String.fromCodePoint(0x1f1e6 + cc.charCodeAt(0) - 65, 0x1f1e6 + cc.charCodeAt(1) - 65);
+  }
+  function countryFa(cc) {
+    cc = String(cc || "").trim().toUpperCase();
+    if (!/^[A-Z]{2}$/.test(cc)) return "";
+    if (REGION_FA_OVERRIDE[cc]) return REGION_FA_OVERRIDE[cc];
+    try {
+      if (!regionNames) regionNames = new Intl.DisplayNames(["fa"], { type: "region" });
+      return regionNames.of(cc) || cc;
+    } catch (e) { return cc; }
+  }
+  var flagOptsCache = null;
+  function flagOptionsHtml(cur) {
+    cur = String(cur || "auto");
+    var h = '<option value="auto"' + (cur === "auto" ? " selected" : "") + '>خودکار — پرچم کشورِ لوکیشن کلادفلر</option>' +
+      '<option value="off"' + (cur === "off" ? " selected" : "") + '>بدون پرچم</option>';
+    if (!flagOptsCache) {
+      flagOptsCache = ISO_CODES.map(function (cc) { return { cc: cc, name: countryFa(cc) }; }).sort(function (a, b) { return a.name.localeCompare(b.name, "fa"); });
+    }
+    flagOptsCache.forEach(function (x) {
+      h += '<option value="' + x.cc + '"' + (cur === x.cc ? " selected" : "") + ">" + flagOf(x.cc) + " " + esc(x.name) + " (" + x.cc + ")</option>";
+    });
+    return h;
+  }
+
+  // ── Gaming / ping tool ─────────────────────────────────────────────────────
+  // Measures the real round-trip from THIS browser to the Cloudflare edge that
+  // serves it: WebSocket handshake time (the same TLS+WS handshake a proxy
+  // client performs) and plain HTTP /health RTT. That is the lowest ping this
+  // service can possibly give; the game/server distance comes on top.
+  function pingOnce(url) {
+    return new Promise(function (resolve) {
+      var t0 = performance.now(), done = false, ws;
+      function fin(ok) {
+        if (done) return;
+        done = true;
+        try { ws.close(); } catch (e) {}
+        resolve(ok ? performance.now() - t0 : null);
+      }
+      try { ws = new WebSocket(url); } catch (e) { resolve(null); return; }
+      ws.onopen = function () { fin(true); };
+      ws.onerror = function () { fin(false); };
+      ws.onclose = function () { if (!done) fin(false); };
+      setTimeout(function () { fin(false); }, 4000);
+    });
+  }
+
+  async function runPingTest() {
+    if (state.pingBusy) return;
+    state.pingBusy = true;
+    var btn = document.querySelector('[data-act="ping-test"]');
+    if (btn) { btn.disabled = true; btn.textContent = "در حال تست..."; }
+    var box = $("#ping-res");
+    if (box) box.innerHTML = '<span class="muted">در حال اندازه‌گیری پینگ…</span>';
+    var proto = location.protocol === "https:" ? "wss:" : "ws:";
+    var path = (state.settings && state.settings.ws_path) || "/ws";
+    var wsUrl = proto + "//" + location.host + path;
+    var wsSamples = [];
+    for (var i = 0; i < 5; i++) {
+      var ms = await pingOnce(wsUrl);
+      if (ms != null) wsSamples.push(ms);
+      await new Promise(function (r) { setTimeout(r, 120); });
+    }
+    var httpSamples = [];
+    for (var j = 0; j < 5; j++) {
+      try {
+        var t0 = performance.now();
+        var res = await fetch("/health?t=" + Math.random(), { cache: "no-store" });
+        await res.text();
+        httpSamples.push(performance.now() - t0);
+      } catch (e) {}
+      await new Promise(function (r) { setTimeout(r, 80); });
+    }
+    state.pingBusy = false;
+    if (btn) { btn.disabled = false; btn.textContent = "تست پینگ"; }
+    var out = $("#ping-res");
+    if (!out) return;
+    if (!wsSamples.length) {
+      out.innerHTML = '<span style="color:var(--bad)">تست پینگ ناموفق بود؛ اتصال شبکه یا مسیر WebSocket را بررسی کنید.</span>';
+      return;
+    }
+    var mn = Math.min.apply(null, wsSamples), mx = Math.max.apply(null, wsSamples);
+    var avg = wsSamples.reduce(function (a, b) { return a + b; }, 0) / wsSamples.length;
+    var jit = wsSamples.length > 1
+      ? Math.sqrt(wsSamples.reduce(function (a, b) { return a + (b - avg) * (b - avg); }, 0) / wsSamples.length)
+      : 0;
+    var q = avg < 80 ? ["عالی", "var(--ok)"] : avg < 150 ? ["خوب", "#fbbf24"] : avg < 250 ? ["متوسط", "#fb923c"] : ["ضعیف", "var(--bad)"];
+    var html =
+      '<div><b>پینگ اتصال (WebSocket):</b> کمینه ' + fmtNum(Math.round(mn)) + " · میانگین " + fmtNum(Math.round(avg)) +
+      " · نوسان " + fmtNum(Math.round(jit)) + ' میلی‌ثانیه <span class="pill sm" style="color:' + q[1] + ";border-color:" + q[1] + '">' + q[0] + "</span></div>";
+    if (httpSamples.length) {
+      var hAvg = httpSamples.reduce(function (a, b) { return a + b; }, 0) / httpSamples.length;
+      html += '<div style="margin-top:4px"><b>پینگ HTTP به کلادفلر:</b> میانگین ' + fmtNum(Math.round(hAvg)) + " میلی‌ثانیه</div>";
+    }
+    html += '<div style="margin-top:4px;font-size:.78rem">این عدد تاخیر واقعی شبکه شما تا نزدیک‌ترین لبه کلادفلر است؛ پینگ هر مقصد = این عدد + فاصله لبه کلادفلر تا آن مقصد.</div>';
+    out.innerHTML = html;
+  }
+
+  var toastTimer = null;
+  function toast(msg, bad) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.className = "show" + (bad ? " bad" : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = ""; }, 2400);
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var method = (opts.method || "GET").toUpperCase();
+    var headers = {};
+    if (opts.body !== undefined) headers["content-type"] = "application/json";
+    if (method !== "GET") headers["x-romak"] = "1";
+    return fetch(path, { method: method, headers: headers, credentials: "same-origin", body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined })
+      .then(function (res) {
+        return res.text().then(function (txt) {
+          var data = null;
+          try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+          if (!res.ok) {
+            var err = new Error((data && data.error) || "خطای سرور (" + res.status + ")");
+            err.status = res.status;
+            err.code = data && data.code;
+            throw err;
+          }
+          return data;
+        });
+      });
+  }
+
+  function copyText(text) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("کپی شد ✓"); }, function () { fallback(); toast("کپی شد ✓"); });
+    } else { fallback(); toast("کپی شد ✓"); }
+  }
+
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+  }
+
+  // ── Automatic clean-IP scan ────────────────────────────────────────────────
+  var SCAN_MAX_AGE_MS = 3 * 3600 * 1000;
+  var scanTimer = null;
+  function ipCount(raw) { return String(raw || "").split(/[\r\n]+/).filter(function (x) { return x.trim(); }).length; }
+
+  function scanSummaryHtml() {
+    var s = state.settings || {};
+    var when = Number(s.clean_ips_scanned_at) || 0;
+    var out = "";
+    if (state.scanBusy) {
+      out += '<p class="hint" id="scan-status">در حال بررسی آی‌پی‌های کلادفلر از سمت سرور؛ چند ثانیه صبر کنید...</p>';
+    } else if (state.scanResults && state.scanResults.length) {
+      out += '<p class="hint">آخرین اسکن: ' + (when ? esc(fmtDate(when)) : "همین حالا") + ' — ' + fmtNum(state.scanResults.length) + ' آی‌پی تازه جایگزین لیست قبلی شد:</p><div class="scan-res">' +
+        state.scanResults.map(function (r) { return '<span class="mono">' + esc(r.ip) + " <small>" + (Number(r.ms) > 1 ? fmtNum(r.ms) + "ms" : "آماده") + "</small></span>"; }).join("") + "</div>";
+    } else if (when) {
+      out += '<p class="hint">آخرین اسکن: ' + esc(fmtDate(when)) + " — " + fmtNum(ipCount(s.clean_ips)) + " آی‌پی در لیست فعلی.</p>";
+    } else {
+      out += '<p class="hint">هنوز اسکنی انجام نشده؛ لیست فعلی: ' + fmtNum(ipCount(s.clean_ips)) + " آی‌پی.</p>";
+    }
+    return out;
+  }
+
+  async function runCleanIpScan(auto) {
+    if (state.scanBusy) return;
+    state.scanBusy = true;
+    if (state.view === "app" && state.tab === "settings") renderApp();
+    try {
+      var res = await api("/api/clean-ips/scan", { method: "POST", body: {} });
+      state.settings = res;
+      state.scanResults = (res.scan && res.scan.results) || [];
+      state.scanBusy = false;
+      if (state.view === "app" && state.tab === "settings") renderApp();
+      toast((auto ? "اسکن خودکار: " : "") + fmtNum(state.scanResults.length) + " آی‌پی تمیز جدید جایگزین شد");
+    } catch (err) {
+      state.scanBusy = false;
+      if (state.view === "app" && state.tab === "settings") renderApp();
+      if (err && err.status === 401) { renderAuth("login"); return; }
+      toast((err && err.message) || "اسکن آی‌پی تمیز ناموفق بود", true);
+    }
+  }
+
+  function maybeAutoScan() {
+    if (state.scanBusy || state.view !== "app") return;
+    var s = state.settings || {};
+    if (Number(s.auto_clean_ips) === 0) return;
+    var when = Number(s.clean_ips_scanned_at) || 0;
+    if (ipCount(s.clean_ips) > 0 && when && Date.now() - when < SCAN_MAX_AGE_MS) return;
+    clearTimeout(scanTimer);
+    scanTimer = setTimeout(function () {
+      var cur = state.settings || {};
+      if (Number(cur.auto_clean_ips) === 0) return;
+      var last = Number(cur.clean_ips_scanned_at) || 0;
+      if (ipCount(cur.clean_ips) > 0 && last && Date.now() - last < SCAN_MAX_AGE_MS) return;
+      runCleanIpScan(true);
+    }, 700);
+  }
+
+  // ── Auth views ─────────────────────────────────────────────────────────────
+  function renderAuth(view) {
+    state.view = view;
+    var isSetup = view === "setup";
+    $("#app").innerHTML =
+      '<div class="auth"><div class="auth-card card">' +
+        '<div class="brand-col">' + LOGO + '<h1>Romak</h1><p class="muted">' + (isSetup ? "راه‌اندازی اولیه" : "ورود") + "</p></div>" +
+        '<form id="' + view + '-form" autocomplete="off">' +
+          '<label class="field"><span>' + (isSetup ? "رمز عبور جدید (حداقل ۸ کاراکتر)" : "رمز عبور") + '</span><input type="password" name="password" required minlength="' + (isSetup ? 8 : 1) + '" autofocus autocomplete="' + (isSetup ? "new-password" : "current-password") + '"></label>' +
+          (isSetup ? '<label class="field"><span>تکرار رمز عبور</span><input type="password" name="confirm" required minlength="8" autocomplete="new-password"></label>' : "") +
+          '<div class="err" id="auth-err"></div>' +
+          '<button class="btn primary block" type="submit" id="auth-btn">' + (isSetup ? "ساخت پنل" : "ورود") + "</button>" +
+        "</form>" +
+        '<p class="hint">' + (isSetup ? "این رمز برای ورود به پنل استفاده می‌شود و به‌صورت هش امن (PBKDF2) ذخیره می‌گردد." : "در صورت فراموشی رمز، مقدار ADMIN_PASSWORD را به‌عنوان Secret تنظیم کنید.") + "</p>" +
+      "</div></div>";
+  }
+
+  async function boot() {
+    try {
+      var s = await api("/api/session");
+      if (!s.initialized) return renderAuth("setup");
+      if (s.authed) return loadApp();
+      return renderAuth("login");
+    } catch (e) {
+      $("#app").innerHTML = '<div class="auth"><div class="auth-card card" style="text-align:center"><h3>خطا در اتصال به سرور</h3><p class="muted">' + esc(e.message) + '</p><button class="btn primary" onclick="location.reload()">تلاش دوباره</button></div></div>';
+    }
+  }
+
+  async function loadApp() {
+    var res = await Promise.all([api("/api/overview"), api("/api/users")]);
+    state.overview = res[0];
+    state.settings = res[0].settings || state.settings;
+    state.users = res[1].users || [];
+    state.view = "app";
+    state.tab = location.hash === "#guide" ? "guide" : state.tab === "settings" ? "settings" : "users";
+    renderApp();
+    maybeAutoScan();
+  }
+
+  async function refreshAll() {
+    var res = await Promise.all([api("/api/overview"), api("/api/users")]);
+    state.overview = res[0];
+    state.settings = res[0].settings || state.settings;
+    state.users = res[1].users || [];
+    renderApp();
+  }
+
+  // ── App shell ──────────────────────────────────────────────────────────────
+  function tabBtn(id, label) {
+    return '<button class="tab' + (state.tab === id ? " on" : "") + '" data-act="tab" data-tab="' + id + '">' + label + "</button>";
+  }
+
+  function renderApp() {
+    var o = state.overview || { stats: {}, version: "" };
+    var html =
+      '<header class="topbar"><div class="topbar-in">' +
+        '<div class="brand">' + LOGO + '<div><b>Romak</b><small>مدیریت</small></div></div>' +
+        '<nav class="tabs">' + tabBtn("users", "کاربران") + tabBtn("settings", "تنظیمات") + tabBtn("guide", "راهنما") + "</nav>" +
+        '<div class="top-actions"><span class="pill sm mono">v' + esc(o.version || "1") + '</span><button class="btn ghost sm" data-act="logout">خروج</button></div>' +
+      "</div></header>" +
+      '<main class="container">' +
+        (state.tab === "users" ? usersTabHtml() : state.tab === "settings" ? settingsTabHtml() : guideTabHtml()) +
+      "</main>";
+    $("#app").innerHTML = html;
+    if (state.tab === "users") renderUserList();
+  }
+
+  function statCard(label, value, sub) {
+    return '<div class="stat"><span>' + label + "</span><b>" + value + "</b><small>" + sub + "</small></div>";
+  }
+
+  function usersTabHtml() {
+    var s = (state.overview && state.overview.stats) || {};
+    return (
+      '<section class="stats">' +
+        statCard("کاربران", fmtNum(s.users), fmtNum(s.enabled) + " کاربر فعال") +
+        statCard("ترافیک مصرف‌شده", fmtBytes(s.used_bytes), "مجموع همه کاربران") +
+        statCard("سقف حجم کل", s.total_limit > 0 ? fmtBytes(s.total_limit) : "نامحدود", "جمع سهمیه کاربران") +
+        statCard("متصل الآن", fmtNum(s.online), "اتصال‌های باز (تقریبی)") +
+      "</section>" +
+      '<div class="toolbar card">' +
+        '<div class="tool-left">' +
+          '<input id="search" class="input" placeholder="جستجو با نام یا یادداشت…" value="' + esc(state.search) + '">' +
+          '<div class="filters">' +
+            ["all", "active", "inactive"].map(function (f) {
+              var label = f === "all" ? "همه" : f === "active" ? "فعال" : "غیرفعال / منقضی";
+              return '<button class="chip' + (state.filter === f ? " on" : "") + '" data-act="filter" data-filter="' + f + '">' + label + "</button>";
+            }).join("") +
+          "</div>" +
+        "</div>" +
+        '<button class="btn primary" data-act="add-user">+ کاربر جدید</button>' +
+      "</div>" +
+      '<div class="card table-card"><div class="table-wrap"><table>' +
+        "<thead><tr><th>کاربر</th><th>وضعیت</th><th>مصرف</th><th class=\"hide-sm\">اعتبار</th><th style=\"text-align:left\">عملیات</th></tr></thead>" +
+        '<tbody id="users-body"></tbody>' +
+      "</table></div></div>"
+    );
+  }
+
+  function expiryText(u) {
+    if (u.status === "expired") return { text: "منقضی شده", bad: true };
+    if (u.expires_at) return { text: "تا " + fmtDate(u.expires_at), bad: false };
+    if (u.duration_days > 0 && u.start_on_first) return { text: fmtNum(u.duration_days) + " روز، از اولین اتصال", bad: false };
+    return { text: "نامحدود", bad: false };
+  }
+
+  function renderUserList() {
+    var body = $("#users-body");
+    if (!body) return;
+    var q = state.search.trim().toLowerCase();
+    var list = state.users.filter(function (u) {
+      if (state.filter === "active" && u.status !== "active") return false;
+      if (state.filter === "inactive" && u.status === "active") return false;
+      if (q) {
+        var hay = (u.name + " " + (u.note || "") + " " + u.id).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    if (!list.length) {
+      var empty = state.users.length === 0;
+      body.innerHTML = '<tr><td colspan="5"><div class="empty">' + LOGO +
+        "<h3>" + (empty ? "هنوز کاربری نساخته‌اید" : "موردی پیدا نشد") + "</h3>" +
+        "<p>" + (empty ? "اولین کاربر را بسازید تا کانفیگ و لینک اشتراک او آماده شود." : "عبارت جستجو یا فیلتر را تغییر دهید.") + "</p>" +
+        (empty ? '<button class="btn primary" data-act="add-user">+ ساخت اولین کاربر</button>' : "") +
+        "</div></td></tr>";
+      return;
+    }
+    body.innerHTML = list.map(function (u) {
+      var st = ST[u.status] || ST.active;
+      var pct = u.data_limit > 0 ? Math.min(100, Math.round((u.used_bytes / u.data_limit) * 100)) : 0;
+      var barCls = pct >= 95 ? "bad" : pct >= 75 ? "warn" : "";
+      var exp = expiryText(u);
+      var geoLine = "";
+      if (u.last_colo) {
+        var edgeNm = countryFa(u.last_edge_country || u.last_country) || u.last_colo;
+        geoLine = '<div class="u-geo" title="آخرین اتصال کاربر از دیتاسنتر کلادفلر ' + esc(u.last_colo) + '">' +
+          '<span class="flag-ico">' + esc(u.last_flag || "🌐") + "</span>" + esc(edgeNm) + " (" + esc(u.last_colo) + ")" +
+          (u.last_seen ? " · " + fmtAgo(u.last_seen) : "") + "</div>";
+      } else if (u.last_seen) {
+        geoLine = '<div class="u-geo">آخرین اتصال: ' + fmtAgo(u.last_seen) + "</div>";
+      }
+      return (
+        "<tr>" +
+          '<td><div class="u-name">' + (u.last_flag ? '<span class="flag-ico" title="کشور دیتاسنتر کلادفلر">' + esc(u.last_flag) + "</span>" : "") + esc(u.name) + "</div>" + geoLine + (u.note ? '<div class="u-note" title="' + esc(u.note) + '">' + esc(u.note) + "</div>" : "") + "</td>" +
+          '<td><span class="badge ' + st[1] + '">' + st[0] + "</span></td>" +
+          '<td><div class="usage"><div class="usage-text">' + fmtBytes(u.used_bytes) + " " + (u.data_limit > 0 ? '<small>/ ' + fmtBytes(u.data_limit) + " (" + fmtNum(pct) + "٪)</small>" : '<small>/ نامحدود</small>') + "</div>" +
+            '<div class="bar ' + barCls + '"><i style="width:' + (u.data_limit > 0 ? pct : 0) + '%"></i></div></div></td>' +
+          '<td class="hide-sm"><span class="exp-text' + (exp.bad ? " bad" : "") + '">' + exp.text + "</span></td>" +
+          '<td><div class="row-actions">' +
+            '<button class="btn primary sm" data-act="cfg-user" data-id="' + u.id + '">کانفیگ</button>' +
+            '<button class="btn ghost sm" data-act="edit-user" data-id="' + u.id + '">ویرایش</button>' +
+            '<button class="btn ghost sm" data-act="toggle-user" data-id="' + u.id + '">' + (u.enabled ? "غیرفعال" : "فعال") + "</button>" +
+            '<button class="btn danger sm" data-act="del-user" data-id="' + u.id + '">حذف</button>' +
+          "</div></td>" +
+        "</tr>"
+      );
+    }).join("");
+  }
+
+  // ── Settings tab ───────────────────────────────────────────────────────────
+  function edgeNowHtml() {
+    var e = (state.overview && state.overview.edge) || {};
+    if (!e.colo) {
+      return '<p class="hint">لوکیشن کلادفلرِ درخواست فعلی در دسترس نیست. در نسخه آنلاین، دیتاسنتر و کشورِ سرویس‌دهنده به شما همین‌جا نمایش داده می‌شود.</p>';
+    }
+    return '<div class="callout" style="margin:0 0 12px"><b>لوکیشن فعلی اتصال شما به کلادفلر:</b> ' +
+      esc(e.edge_flag || "🌐") + " " + esc(e.edge_name || e.edge_country || "") +
+      ' <span class="mono">(' + esc(e.colo) + ")</span></div>";
+  }
+
+  function settingsTabHtml() {
+    var dailyLim = Number(state.settings.daily_limit_bytes) || 0;
+    var dailyUse = Number(state.settings.daily_used) || 0;
+    return (
+      '<section class="settings-grid">' +
+        '<div class="card"><h3>پرچم کشور روی نام کانفیگ‌ها</h3>' +
+          '<p class="hint">کلادفلر رایگان اجازه انتخاب کشور خروجی را نمی‌دهد؛ اتصال همیشه از نزدیک‌ترین دیتاسنتر کلادفلر به شبکه شما برقرار می‌شود. این گزینه پرچم کشور همان دیتاسنتر را در نام کانفیگ‌ها (مثل «🇩🇪 Romak-Nasiri») می‌گذارد تا در برنامه ببینید کانفیگ از کدام لوکیشن کلادفلر سرویس می‌گیرد. حالت «خودکار» پرچم واقعی دیتاسنتر را می‌گذارد؛ می‌توانید پرچم را خاموش کنید یا یک کشور دلخواه را فقط برای نام کانفیگ انتخاب کنید (این انتخاب مسیر یا آی‌پی خروجی را تغییر نمی‌دهد).</p>' +
+          edgeNowHtml() +
+          '<label class="field"><span>کشور / حالت پرچم در نام کانفیگ‌ها</span><select id="set-flag" class="input">' + flagOptionsHtml(state.settings.flag_mode || "auto") + "</select></label>" +
+          '<div class="card-foot"><button class="btn primary" data-act="save-flag">ذخیره پرچم</button></div></div>' +
+        '<div class="card"><h3>حالت گیمینگ (پینگ پایین)</h3>' +
+          '<p class="hint">بازی‌های آنلاین معمولاً از UDP استفاده می‌کنند و این سرویس روی ورکر کلادفلر فقط TCP و DNS را عبور می‌دهد؛ پس حالت گیمینگ «کاهش پینگ بازی» نیست، اما دو کار واقعی انجام می‌دهد: (۱) در خروجی Clash/Mihomo و Sing-box یک گروه خودکار «سریع‌ترین کانفیگ» می‌سازد که هر ۶۰ ثانیه (به‌جای ۳۰۰) با حساسیت ۲۰ میلی‌ثانیه (به‌جای ۵۰) همه کانفیگ‌ها را تست می‌کند تا کلاینت همیشه کم‌پینگ‌ترین لینک را برای شبکه فعلی شما انتخاب کند؛ (۲) پینگ‌سنج زیر، تاخیر واقعی شبکه شما تا لبه کلادفلر را اندازه می‌گیرد.</p>' +
+          '<label class="field check"><input type="checkbox" id="set-gaming"' + (Number(state.settings.gaming_mode) === 1 ? " checked" : "") + '><span>فعال کردن حالت گیمینگ در خروجی Clash و Sing-box</span></label>' +
+          '<div class="card-foot"><button class="btn" data-act="ping-test" type="button">تست پینگ</button></div>' +
+          '<div id="ping-res" class="hint" style="margin-bottom:0"></div></div>' +
+        '<div class="card"><h3>آی‌پی تمیز خودکار</h3>' +
+          '<p class="hint">با یک کلیک، آی‌پی‌های تازه از رنج‌های رسمی کلادفلر انتخاب و اتصال HTTP و پورت ۴۴۳ آن‌ها بررسی می‌شود؛ سپس لیست جدید <b>جایگزین لیست قبلی</b> می‌شود و همه کانفیگ‌ها و اشتراک‌ها بلافاصله از آن استفاده می‌کنند. با فعال بودن اسکن خودکار، هر ۳ ساعت یک‌بار (اگر Cron Trigger فعال باشد، حتی بدون باز کردن پنل) و همچنین هنگام باز کردن پنل اگر بیش از ۳ ساعت گذشته باشد، این کار خودکار انجام می‌شود.</p>' +
+          '<label class="field check"><input type="checkbox" id="set-auto"' + (Number(state.settings.auto_clean_ips) !== 0 ? " checked" : "") + '><span>اسکن خودکار هر ۳ ساعت</span></label>' +
+          '<div class="card-foot"><button class="btn primary" data-act="scan-ips"' + (state.scanBusy ? " disabled" : "") + ">" + (state.scanBusy ? "در حال اسکن..." : "پیدا کردن آی‌پی تمیز و جایگزینی") + "</button></div>" +
+          scanSummaryHtml() +
+        "</div>" +
+        '<div class="card"><h3>آی‌پی‌های تمیز (لیست دستی)</h3>' +
+          '<p class="hint">هر خط یک آی‌پی. این آی‌پی‌ها به‌عنوان کانفیگ‌های جایگزین در اشتراک هر کاربر قرار می‌گیرند تا اگر دامنه ورکر در شبکه شما اختلال داشت، از مسیر آی‌پی تمیز وصل شوید. حداکثر ۱۲ مورد.</p>' +
+          '<textarea id="set-ips" class="input mono" dir="ltr" rows="5" spellcheck="false">' + esc(state.settings.clean_ips) + "</textarea>" +
+          '<div class="card-foot"><button class="btn primary" data-act="save-ips">ذخیره آی‌پی‌ها</button></div></div>' +
+        '<div class="card"><h3>مسیر اتصال WebSocket</h3>' +
+          '<p class="hint">پیش‌فرض <span class="mono">/ws</span> است. با تغییر این مسیر، کانفیگ‌های قبلی دیگر کار نمی‌کنند و باید لینک اشتراک را در برنامه‌ها به‌روزرسانی کنید.</p>' +
+          '<input id="set-path" class="input mono" dir="ltr" value="' + esc(state.settings.ws_path) + '" spellcheck="false">' +
+          '<div class="card-foot"><button class="btn primary" data-act="save-path">ذخیره مسیر</button></div></div>' +
+        '<div class="card"><h3>سقف ترافیک روزانه کل ورکر</h3>' +
+          '<p class="hint">حداکثر ترافیکی که همه کاربران در یک روز (UTC) می‌توانند عبور دهند. با رسیدن به سقف، اتصال‌های جدید رد و اتصال‌های فعال بسته می‌شوند تا مصرف از کنترل خارج نشود. ۰ یعنی نامحدود. مصرف امروز: <b>' + esc(fmtBytes(dailyUse)) + "</b>" + (dailyLim > 0 ? " از " + esc(fmtBytes(dailyLim)) : "") + "</p>" +
+          '<input id="set-daily" class="input mono" dir="ltr" type="number" min="0" step="0.1" value="' + esc(String(Number(state.settings.daily_limit_gb) || 0)) + '">' +
+          '<div class="card-foot"><button class="btn primary" data-act="save-daily">ذخیره سقف روزانه</button></div></div>' +
+        '<div class="card"><h3>تغییر رمز عبور</h3>' +
+          '<form id="pw-form" autocomplete="off">' +
+            '<label class="field"><span>رمز فعلی</span><input type="password" name="current" required autocomplete="current-password"></label>' +
+            '<label class="field"><span>رمز جدید (حداقل ۸ کاراکتر)</span><input type="password" name="next" required minlength="8" autocomplete="new-password"></label>' +
+            '<label class="field"><span>تکرار رمز جدید</span><input type="password" name="confirm" required minlength="8" autocomplete="new-password"></label>' +
+            '<div class="err" id="pw-err"></div>' +
+            '<div class="card-foot"><button class="btn primary" type="submit">تغییر رمز</button></div>' +
+          "</form></div>" +
+        '<div class="card"><h3>پشتیبان‌گیری و بازیابی</h3>' +
+          '<p class="hint">از کاربران و تنظیمات یک فایل JSON بگیرید یا فایل قبلی را بازگردانی کنید. در بازیابی، کاربران فعلی با کاربران فایل جایگزین می‌شوند.</p>' +
+          '<div class="card-foot"><button class="btn" data-act="export">دانلود پشتیبان</button><button class="btn ghost" data-act="import">بازیابی از فایل</button><input type="file" id="import-file" accept="application/json,.json" hidden></div></div>' +
+      "</section>"
+    );
+  }
+
+  // ── Guide tab ──────────────────────────────────────────────────────────────
+  function guideTabHtml() {
+    var steps = [
+      ["ساخت کاربر", "از تب «کاربران» روی «+ کاربر جدید» بزنید. نام، حجم مجاز (GB) و مدت اعتبار (روز) را وارد کنید. مقدار ۰ یعنی نامحدود. گزینه «شمارش زمان از اولین اتصال» باعث می‌شود مدت اشتراک تا اولین اتصال کاربر شروع نشود."],
+      ["گرفتن کانفیگ یا لینک اشتراک", "روی دکمه «کانفیگ» کاربر کلیک کنید. ساده‌ترین راه، کپی «لینک اشتراک VLESS» و وارد کردن آن در برنامه است؛ در همان پنجره کانفیگ تکی، خروجی Clash، خروجی Sing-box و QR هم موجود است."],
+      ["افزودن به برنامه", "لینک اشتراک را در Hiddify، v2rayNG، Streisand، Karing، FlClash، Clash Verge یا Sing-box با گزینه Import from URL / Add from clipboard وارد کنید. برای کانفیگ تکی هم می‌توانید لینک VLESS را کپی و در برنامه Paste کنید."],
+      ["اگر دامنه ورکر در دسترس نبود", "کانفیگ‌های «آی‌پی» در همان صفحه کانفیگ و خروجی Clash از آی‌پی‌های تمیز استفاده می‌کنند. لیست این آی‌پی‌ها را می‌توانید در تب «تنظیمات» ویرایش کنید. اگر workers.dev در شبکه شما مسدود است، یک دامنه اختصاصی به ورکر وصل کنید (Workers → Settings → Domains & Routes)."]
+    ];
+    return (
+      '<section class="guide card">' +
+        "<h2>راهنمای سریع اتصال</h2>" +
+        '<p class="hint">در چهار قدم وصل شوید. همه چیز داخل همین پنل است و نیازی به ابزار بیرونی ندارید.</p>' +
+        steps.map(function (s, i) {
+          return '<div class="step"><div class="step-n">' + fmtNum(i + 1) + '</div><div><h4>' + s[0] + "</h4><p>" + s[1] + "</p></div></div>";
+        }).join("") +
+        '<div class="callout"><b>نکات نگهداری و امنیت</b><ul>' +
+          "<li>رمز پنل را قوی انتخاب کنید و لینک پنل را عمومی منتشر نکنید.</li>" +
+          "<li>برای هر نفر یک کاربر جدا بسازید تا مصرف و اتصال‌ها قابل کنترل باشد.</li>" +
+          "<li>تعداد کاربران فعال و ترافیک را در حد معقول نگه دارید؛ مصرف ترافیک بالا و اشتراک‌گذاری عمومی، بیشترین ریسک محدودیت سرویس است.</li>" +
+          "<li>پس از تغییر مسیر WebSocket یا چرخش UUID، لینک اشتراک را در برنامه‌ها به‌روزرسانی کنید.</li>" +
+          "<li>به‌صورت دوره‌ای از تب تنظیمات پشتیبان بگیرید.</li>" +
+        "</ul></div>" +
+        '<p class="hint" style="margin-top:16px">Romak v1.0.0</p>' +
+      "</section>"
+    );
+  }
+
+  // ── User modal ─────────────────────────────────────────────────────────────
+  function openUserModal(user) {
+    state.editing = user ? user.id : null;
+    var v = user || { name: "", data_limit: 0, duration_days: 0, max_conns: 0, start_on_first: false, note: "" };
+    $("#modal").innerHTML =
+      '<div class="modal" data-backdrop="1"><div class="dialog">' +
+        '<div class="dialog-head"><h3>' + (user ? "ویرایش کاربر" : "کاربر جدید") + '</h3><button class="icon-btn" data-act="close-modal" type="button" aria-label="بستن">✕</button></div>' +
+        '<form id="user-form" autocomplete="off">' +
+          '<label class="field"><span>نام کاربر</span><input name="name" required maxlength="40" value="' + esc(v.name) + '" placeholder="مثلاً Ali"></label>' +
+          '<div class="grid2">' +
+            '<label class="field"><span>حجم مجاز (GB)</span><input name="gb" type="number" min="0" step="0.1" value="' + (v.data_limit ? +(v.data_limit / GB).toFixed(2) : 0) + '"><small>۰ = نامحدود</small></label>' +
+            '<label class="field"><span>مدت اعتبار (روز)</span><input name="days" type="number" min="0" step="1" value="' + (v.duration_days || 0) + '"><small>۰ = نامحدود</small></label>' +
+            '<label class="field"><span>حداکثر اتصال همزمان</span><input name="max_conns" type="number" min="0" step="1" value="' + (v.max_conns || 0) + '"><small>۰ = نامحدود</small></label>' +
+            '<label class="field check"><input type="checkbox" name="sof"' + (v.start_on_first ? " checked" : "") + '><span>شمارش زمان از اولین اتصال</span></label>' +
+          "</div>" +
+          '<label class="field"><span>یادداشت (اختیاری)</span><input name="note" maxlength="120" value="' + esc(v.note || "") + '"></label>' +
+          '<div class="err" id="user-err"></div>' +
+          '<div class="dialog-foot"><button type="button" class="btn ghost" data-act="close-modal">انصراف</button><button class="btn primary" type="submit">' + (user ? "ذخیره تغییرات" : "ساخت کاربر") + "</button></div>" +
+        "</form>" +
+      "</div></div>";
+    setTimeout(function () { var f = $('[name="name"]', $("#modal")); if (f) f.focus(); }, 30);
+  }
+
+  function closeModal() { $("#modal").innerHTML = ""; state.editing = null; state.cfg = null; }
+  function closeQr() { $("#qr-root").innerHTML = ""; }
+
+  // ── Config modal ───────────────────────────────────────────────────────────
+  async function openConfig(userId) {
+    try {
+      var data = await api("/api/users/" + userId + "/links?base=" + encodeURIComponent(location.origin));
+      var user = state.users.filter(function (u) { return u.id === userId; })[0];
+      if (!user) { await refreshAll(); user = state.users.filter(function (u) { return u.id === userId; })[0]; }
+      if (!user) return toast("کاربر پیدا نشد", true);
+      state.cfg = { user: user, data: data, tab: (state.cfg && state.cfg.tab) || "vless" };
+      renderConfigModal();
+    } catch (e) { toast(e.message, true); }
+  }
+
+  function renderConfigModal() {
+    var c = state.cfg;
+    if (!c) return;
+    var user = c.user, data = c.data, tab = c.tab;
+    var st = ST[user.status] || ST.active;
+    var body = "";
+
+    if (tab === "vless") {
+      body = (data.flag ? '<p class="hint">پرچم ' + esc(data.flag) + " در نام کانفیگ‌ها کشورِ دیتاسنتر کلادفلرِ سرویس‌دهنده را نشان می‌دهد (در تب تنظیمات قابل تغییر است).</p>" : "") + data.endpoints.map(function (ep, i) {
+        return (
+          '<div class="ep">' +
+            '<div class="ep-head"><span class="ep-name">' + esc(ep.name) + '</span><span class="pill sm mono">' + esc(ep.address) + "</span></div>" +
+            '<div class="ep-uri mono" dir="ltr">' + esc(ep.uri) + "</div>" +
+            '<div class="ep-actions"><button class="btn primary sm" type="button" data-act="copy-ep" data-idx="' + i + '">کپی کانفیگ</button>' +
+            '<button class="btn ghost sm" type="button" data-act="qr-ep" data-idx="' + i + '">نمایش QR</button></div>' +
+          "</div>"
+        );
+      }).join("");
+    } else if (tab === "clash") {
+      body =
+        '<p class="hint">این متن را در فایل <span class="mono">romak.yaml</span> ذخیره و در Clash / Mihomo / Stash / FlClash وارد کنید.' +
+        (data.gaming ? ' حالت گیمینگ فعال است: گروه <span class="mono">🎮 Romak-Gaming</span> هر ۶۰ ثانیه سریع‌ترین کانفیگ را انتخاب می‌کند.' : "") + "</p>" +
+        '<pre class="code">' + esc(data.clash) + "</pre>" +
+        '<div class="card-foot"><button class="btn primary sm" type="button" data-act="copy-kind" data-kind="clash">کپی متن</button><button class="btn ghost sm" type="button" data-act="dl-kind" data-kind="clash">دانلود فایل</button></div>';
+    } else if (tab === "singbox") {
+      body =
+        '<p class="hint">این فایل JSON را در Sing-box یا Karing وارد کنید (پورت محلی 2080).' +
+        (data.gaming ? " حالت گیمینگ فعال است: خروجی <span class=\"mono\">urltest</span> هر ۱ دقیقه سریع‌ترین کانفیگ را انتخاب می‌کند." : "") + "</p>" +
+        '<pre class="code">' + esc(data.singbox) + "</pre>" +
+        '<div class="card-foot"><button class="btn primary sm" type="button" data-act="copy-kind" data-kind="singbox">کپی متن</button><button class="btn ghost sm" type="button" data-act="dl-kind" data-kind="singbox">دانلود فایل</button></div>';
+    } else {
+      body =
+        '<div class="subrow2"><label>لینک اشتراک VLESS (پیشنهادی برای Hiddify، v2rayNG، Streisand و …)</label>' +
+          '<input class="input mono" readonly dir="ltr" value="' + esc(data.subUrls.vless) + '"><button class="btn primary sm" type="button" data-act="copy-sub" data-key="vless">کپی</button></div>' +
+        '<div class="subrow2"><label>لینک اشتراک Clash / Mihomo</label>' +
+          '<input class="input mono" readonly dir="ltr" value="' + esc(data.subUrls.clash) + '"><button class="btn sm" type="button" data-act="copy-sub" data-key="clash">کپی</button></div>' +
+        '<div class="subrow2"><label>لینک اشتراک Sing-box</label>' +
+          '<input class="input mono" readonly dir="ltr" value="' + esc(data.subUrls.singbox) + '"><button class="btn sm" type="button" data-act="copy-sub" data-key="singbox">کپی</button></div>' +
+        '<div class="subrow2"><label>لینک اشتراک حالت گیمینگ (Clash / Sing-box — انتخاب خودکار سریع‌ترین کانفیگ)</label>' +
+          '<input class="input mono" readonly dir="ltr" value="' + esc(data.subUrls.gaming) + '"><button class="btn sm" type="button" data-act="copy-sub" data-key="gaming">کپی</button></div>' +
+        '<div class="subrow2"><label>صفحه وضعیت کاربر (قابل ارسال به خود کاربر)</label>' +
+          '<input class="input mono" readonly dir="ltr" value="' + esc(data.origin + "/status/" + user.sub_token) + '"><button class="btn sm" type="button" data-act="copy-sub" data-key="status">کپی</button></div>';
+    }
+
+    $("#modal").innerHTML =
+      '<div class="modal" data-backdrop="1"><div class="dialog lg">' +
+        '<div class="dialog-head"><div><h3>' + esc(user.name) + '</h3><span class="badge ' + st[1] + '">' + st[0] + "</span></div>" +
+        '<button class="icon-btn" data-act="close-modal" type="button" aria-label="بستن">✕</button></div>' +
+        '<div class="subrow"><input class="input mono" readonly dir="ltr" value="' + esc(data.subUrls.vless) + '">' +
+          '<button class="btn primary sm" type="button" data-act="copy-sub" data-key="vless">کپی لینک اشتراک</button>' +
+          '<button class="btn ghost sm" type="button" data-act="qr-sub">QR</button></div>' +
+        '<div class="seg">' +
+          [["vless", "کانفیگ VLESS"], ["clash", "Clash"], ["singbox", "Sing-box"], ["sub", "لینک‌ها"]].map(function (t) {
+            return '<button type="button" class="' + (tab === t[0] ? "on" : "") + '" data-act="cfg-tab" data-ct="' + t[0] + '">' + t[1] + "</button>";
+          }).join("") +
+        "</div>" +
+        body +
+        '<div class="ops">' +
+          '<button class="btn ghost sm" type="button" data-act="reset-user" data-id="' + user.id + '">ریست مصرف</button>' +
+          '<button class="btn ghost sm" type="button" data-act="rotate-user" data-id="' + user.id + '">تغییر UUID</button>' +
+          '<button class="btn danger sm" type="button" data-act="del-user" data-id="' + user.id + '">حذف کاربر</button>' +
+        "</div>" +
+      "</div></div>";
+  }
+
+  function openQr(title, sub, text) {
+    var svg = "";
+    try { svg = window.__romakQR ? window.__romakQR(text) : ""; } catch (e) { svg = ""; }
+    $("#qr-root").innerHTML =
+      '<div class="modal" data-qrbackdrop="1"><div class="dialog qr-dialog">' +
+        '<div class="dialog-head"><h3>اسکن QR</h3><button class="icon-btn" data-act="close-qr" type="button" aria-label="بستن">✕</button></div>' +
+        '<div class="qrbox">' + svg + "</div>" +
+        '<div class="qr-name">' + esc(title) + "</div>" +
+        '<div class="qr-sub">' + esc(sub) + "</div>" +
+        '<div class="dialog-foot" style="justify-content:center"><button class="btn primary sm" type="button" data-act="copy-qr-text">کپی متن</button><button class="btn ghost sm" type="button" data-act="close-qr">بستن</button></div>' +
+      "</div></div>";
+    state.qrText = text;
+  }
+
+  // ── Actions ────────────────────────────────────────────────────────────────
+  document.addEventListener("click", async function (e) {
+    var el = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) {
+      if (e.target && e.target.getAttribute && e.target.getAttribute("data-backdrop")) closeModal();
+      if (e.target && e.target.getAttribute && e.target.getAttribute("data-qrbackdrop")) closeQr();
+      return;
+    }
+    var act = el.getAttribute("data-act");
+    try {
+      if (act === "tab") {
+        state.tab = el.getAttribute("data-tab");
+        if (location.hash) history.replaceState(null, "", location.pathname);
+        renderApp();
+        if (state.tab === "settings") maybeAutoScan();
+      } else if (act === "logout") {
+        await api("/api/logout", { method: "POST" });
+        state.overview = null; state.users = []; state.tab = "users";
+        renderAuth("login");
+      } else if (act === "filter") {
+        state.filter = el.getAttribute("data-filter");
+        $$(".chip[data-act='filter']").forEach(function (c) { c.classList.toggle("on", c === el); });
+        renderUserList();
+      } else if (act === "add-user") {
+        openUserModal(null);
+      } else if (act === "edit-user") {
+        var u = state.users.filter(function (x) { return x.id === el.getAttribute("data-id"); })[0];
+        if (u) openUserModal(u);
+      } else if (act === "toggle-user") {
+        var id = el.getAttribute("data-id");
+        var uu = state.users.filter(function (x) { return x.id === id; })[0];
+        if (!uu) return;
+        await api("/api/users/" + id, { method: "PATCH", body: { enabled: !uu.enabled } });
+        toast(uu.enabled ? "کاربر غیرفعال شد" : "کاربر فعال شد");
+        await refreshAll();
+      } else if (act === "del-user") {
+        var did = el.getAttribute("data-id");
+        if (!confirm("این کاربر و کانفیگ‌هایش حذف شود؟")) return;
+        await api("/api/users/" + did, { method: "DELETE" });
+        closeModal();
+        toast("کاربر حذف شد");
+        await refreshAll();
+      } else if (act === "cfg-user") {
+        await openConfig(el.getAttribute("data-id"));
+      } else if (act === "close-modal") {
+        closeModal();
+      } else if (act === "close-qr") {
+        closeQr();
+      } else if (act === "cfg-tab") {
+        if (!state.cfg) return;
+        state.cfg.tab = el.getAttribute("data-ct");
+        renderConfigModal();
+      } else if (act === "copy-ep") {
+        var i = +el.getAttribute("data-idx");
+        var ep = state.cfg && state.cfg.data.endpoints[i];
+        if (ep) copyText(ep.uri);
+      } else if (act === "qr-ep") {
+        var qi = +el.getAttribute("data-idx");
+        var qep = state.cfg && state.cfg.data.endpoints[qi];
+        if (qep) openQr(qep.name, qep.uri, qep.uri);
+      } else if (act === "qr-sub") {
+        if (!state.cfg) return;
+        openQr("اشتراک " + state.cfg.user.name, state.cfg.data.subUrls.vless, state.cfg.data.subUrls.vless);
+      } else if (act === "copy-qr-text") {
+        if (state.qrText) copyText(state.qrText);
+      } else if (act === "copy-sub") {
+        if (!state.cfg) return;
+        var key = el.getAttribute("data-key");
+        var map = { vless: state.cfg.data.subUrls.vless, clash: state.cfg.data.subUrls.clash, singbox: state.cfg.data.subUrls.singbox, gaming: state.cfg.data.subUrls.gaming, status: state.cfg.data.origin + "/status/" + state.cfg.user.sub_token };
+        if (map[key]) copyText(map[key]);
+      } else if (act === "copy-kind") {
+        if (!state.cfg) return;
+        var kind = el.getAttribute("data-kind");
+        copyText(kind === "clash" ? state.cfg.data.clash : state.cfg.data.singbox);
+      } else if (act === "dl-kind") {
+        if (!state.cfg) return;
+        var dk = el.getAttribute("data-kind");
+        var safe = String(state.cfg.user.name).replace(/[^\w.-]+/g, "-");
+        if (dk === "clash") download("romak-" + safe + ".yaml", state.cfg.data.clash, "text/yaml;charset=utf-8");
+        else download("romak-" + safe + ".json", state.cfg.data.singbox, "application/json;charset=utf-8");
+      } else if (act === "reset-user") {
+        var rid = el.getAttribute("data-id");
+        if (!confirm("مصرف این کاربر صفر شود؟")) return;
+        var r = await api("/api/users/" + rid + "/reset", { method: "POST" });
+        state.users = state.users.map(function (x) { return x.id === rid ? r.user : x; });
+        if (state.cfg) state.cfg.user = r.user;
+        toast("مصرف کاربر ریست شد");
+        var ov = await api("/api/overview");
+        state.overview = ov; state.settings = ov.settings || state.settings;
+        renderApp();
+        renderConfigModal();
+      } else if (act === "rotate-user") {
+        var rotId = el.getAttribute("data-id");
+        if (!confirm("UUID و لینک‌های این کاربر عوض می‌شود و کانفیگ‌های قبلی از کار می‌افتند. ادامه می‌دهید؟")) return;
+        var rr = await api("/api/users/" + rotId + "/rotate", { method: "POST" });
+        toast("UUID کاربر تغییر کرد");
+        state.cfg = null;
+        await refreshAll();
+        await openConfig(rr.user.id);
+      } else if (act === "scan-ips") {
+        await runCleanIpScan(false);
+      } else if (act === "save-ips") {
+        var ips = $("#set-ips").value;
+        var s1 = await api("/api/settings", { method: "POST", body: { clean_ips: ips } });
+        state.settings = s1;
+        toast("آی‌پی‌های تمیز ذخیره شد");
+      } else if (act === "save-path") {
+        var np = $("#set-path").value.trim();
+        var s2 = await api("/api/settings", { method: "POST", body: { ws_path: np } });
+        state.settings = s2;
+        $("#set-path").value = s2.ws_path;
+        toast("مسیر اتصال ذخیره شد: " + s2.ws_path);
+      } else if (act === "ping-test") {
+        await runPingTest();
+      } else if (act === "save-flag") {
+        var fsel = $("#set-flag");
+        var fm = fsel ? fsel.value : "auto";
+        var s4 = await api("/api/settings", { method: "POST", body: { flag_mode: fm } });
+        state.settings = s4;
+        toast(s4.flag_mode === "off" ? "پرچم از نام کانفیگ‌ها حذف شد" : s4.flag_mode === "auto" ? "پرچم خودکار (لوکیشن کلادفلر) فعال شد" : "پرچم " + flagOf(s4.flag_mode) + " روی نام کانفیگ‌ها تنظیم شد");
+      } else if (act === "save-daily") {
+        var dval = $("#set-daily").value;
+        var s3 = await api("/api/settings", { method: "POST", body: { daily_limit_gb: dval === "" ? 0 : Number(dval) } });
+        state.settings = s3;
+        $("#set-daily").value = String(Number(s3.daily_limit_gb) || 0);
+        toast(Number(s3.daily_limit_gb) > 0 ? "سقف روزانه ذخیره شد: " + fmtBytes(s3.daily_limit_bytes) : "سقف روزانه نامحدود شد");
+      } else if (act === "export") {
+        var data = await api("/api/export");
+        var d = new Date(), stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        download("romak-backup-" + stamp + ".json", JSON.stringify(data, null, 2), "application/json;charset=utf-8");
+        toast("فایل پشتیبان دانلود شد");
+      } else if (act === "import") {
+        var fi = $("#import-file");
+        if (fi) { fi.value = ""; fi.click(); }
+      }
+    } catch (err) {
+      if (err && err.status === 401) { closeModal(); renderAuth("login"); }
+      else toast((err && err.message) || "خطا", true);
+    }
+  });
+
+  document.addEventListener("change", async function (e) {
+    if (e.target && e.target.id === "set-auto") {
+      var autoOn = e.target.checked ? 1 : 0;
+      try {
+        state.settings = await api("/api/settings", { method: "POST", body: { auto_clean_ips: autoOn } });
+        toast(autoOn ? "اسکن خودکار آی‌پی تمیز فعال شد" : "اسکن خودکار غیرفعال شد");
+        if (autoOn) maybeAutoScan();
+      } catch (err) {
+        toast((err && err.message) || "خطا", true);
+      }
+    }
+    if (e.target && e.target.id === "set-gaming") {
+      var gOn = e.target.checked ? 1 : 0;
+      try {
+        state.settings = await api("/api/settings", { method: "POST", body: { gaming_mode: gOn } });
+        toast(gOn ? "حالت گیمینگ فعال شد؛ لینک اشتراک را در برنامه به‌روزرسانی کنید" : "حالت گیمینگ غیرفعال شد");
+      } catch (err) {
+        toast((err && err.message) || "خطا", true);
+      }
+    }
+    if (e.target && e.target.id === "import-file") {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        var text = await file.text();
+        var parsed = JSON.parse(text);
+        if (!confirm("کاربران فعلی با کاربران این فایل جایگزین می‌شوند. ادامه می‌دهید؟")) return;
+        var res = await api("/api/import", { method: "POST", body: parsed });
+        toast(fmtNum(res.imported) + " کاربر بازیابی شد");
+        await refreshAll();
+      } catch (err) { toast((err && err.message) || "فایل نامعتبر است", true); }
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    if (e.target && e.target.id === "search") {
+      state.search = e.target.value;
+      renderUserList();
+    }
+  });
+
+  document.addEventListener("submit", async function (e) {
+    var form = e.target;
+    if (!form || !form.id) return;
+    var id = form.id;
+    if (id !== "setup-form" && id !== "login-form" && id !== "user-form" && id !== "pw-form") return;
+    e.preventDefault();
+
+    if (id === "setup-form" || id === "login-form") {
+      var pw = form.password.value;
+      var errEl = $("#auth-err");
+      var btn = $("#auth-btn");
+      errEl.textContent = "";
+      if (id === "setup-form" && pw !== form.confirm.value) { errEl.textContent = "رمزها یکسان نیستند"; return; }
+      btn.disabled = true;
+      try {
+        if (id === "setup-form") await api("/api/setup", { method: "POST", body: { password: pw } });
+        else await api("/api/login", { method: "POST", body: { password: pw } });
+        await loadApp();
+        toast(id === "setup-form" ? "پنل ساخته شد؛ خوش آمدید" : "خوش آمدید");
+      } catch (err) {
+        errEl.textContent = err.message || "خطا";
+        btn.disabled = false;
+      }
+      return;
+    }
+
+    if (id === "user-form") {
+      var fd = new FormData(form);
+      var body = {
+        name: String(fd.get("name") || ""),
+        data_limit_gb: Number(fd.get("gb") || 0),
+        days: parseInt(fd.get("days") || "0", 10),
+        max_conns: parseInt(fd.get("max_conns") || "0", 10),
+        start_on_first: !!fd.get("sof"),
+        note: String(fd.get("note") || "")
+      };
+      var eb = $("#user-err");
+      eb.textContent = "";
+      try {
+        if (state.editing) {
+          await api("/api/users/" + state.editing, { method: "PATCH", body: body });
+          toast("تغییرات ذخیره شد");
+        } else {
+          var created = await api("/api/users", { method: "POST", body: body });
+          toast("کاربر ساخته شد");
+          state.editing = null;
+          closeModal();
+          await refreshAll();
+          openConfig(created.user.id);
+          return;
+        }
+        closeModal();
+        await refreshAll();
+      } catch (err) {
+        if (err && err.status === 401) { closeModal(); renderAuth("login"); }
+        else eb.textContent = err.message || "خطا";
+      }
+      return;
+    }
+
+    if (id === "pw-form") {
+      var f2 = new FormData(form);
+      var errPw = $("#pw-err");
+      errPw.textContent = "";
+      if (String(f2.get("next")) !== String(f2.get("confirm"))) { errPw.textContent = "رمزهای جدید یکسان نیستند"; return; }
+      try {
+        await api("/api/password", { method: "POST", body: { current: String(f2.get("current")), next: String(f2.get("next")) } });
+        form.reset();
+        toast("رمز عبور تغییر کرد");
+      } catch (err) {
+        errPw.textContent = err.message || "خطا";
+      }
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeQr(); closeModal(); }
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>
